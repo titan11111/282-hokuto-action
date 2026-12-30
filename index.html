@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>北斗の拳 ～世紀末覇者伝説～</title>
+<title>荒野の拳 ～砂塵の覇者～</title>
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body {
@@ -62,9 +62,9 @@ canvas {
   letter-spacing: 1px;
 }
 </style>
-    <meta property="og:title" content="北斗の拳 ～世紀末覇者伝説～">
+    <meta property="og:title" content="荒野の拳 ～砂塵の覇者～">
     <meta property="og:description" content="スマホ・PCのブラウザで遊べる無料ゲームです。インストール不要！">
-    <meta property="og:url" content="https://titan11111.github.io/172-hokuto-action/">
+    <meta property="og:url" content="https://titan11111.github.io/282-hokuto-action/">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary">
 </head>
@@ -291,7 +291,7 @@ function drawBG() {
 }
 
 // ========================
-// プレイヤー（ケンシロウ）
+// プレイヤー
 // ========================
 const player = {
   x: 40, y: GROUND, w: 16, h: 28,
@@ -311,7 +311,7 @@ const player = {
   comboTimer: 0,
 };
 
-function drawKenshiro(p) {
+function drawHero(p) {
   const x = Math.floor(p.x);
   const y = Math.floor(p.y - p.h);
   const d = p.dir;
@@ -321,8 +321,8 @@ function drawKenshiro(p) {
   if (blink) return;
 
   // ボディカラー
-  const jacket = '#000044';
-  const pants = '#000033';
+  const jacket = '#a8541c';
+  const pants = '#5a3416';
   const skin = C.SKIN;
   const hair = '#000000';
   const scar = '#dd3333';
@@ -332,18 +332,18 @@ function drawKenshiro(p) {
     ctx.translate(x + p.w, y);
     ctx.scale(-1, 1);
     const ox = 0;
-    drawKenshiroSprite(ox, 0, p.state, p.attackTimer);
+    drawHeroSprite(ox, 0, p.state, p.attackTimer);
   } else {
     ctx.translate(x, y);
-    drawKenshiroSprite(0, 0, p.state, p.attackTimer);
+    drawHeroSprite(0, 0, p.state, p.attackTimer);
   }
   ctx.restore();
 }
 
-function drawKenshiroSprite(ox, oy, state, at) {
+function drawHeroSprite(ox, oy, state, at) {
   // 脚
   const legAnim = (state === 'walk') ? Math.sin(frame * 0.4) * 2 : 0;
-  ctx.fillStyle = '#000033';
+  ctx.fillStyle = '#5a3416';
   ctx.fillRect(ox+2, oy+18, 5, 10 + Math.floor(legAnim));
   ctx.fillRect(ox+9, oy+18, 5, 10 - Math.floor(legAnim));
   // ブーツ
@@ -352,10 +352,10 @@ function drawKenshiroSprite(ox, oy, state, at) {
   ctx.fillRect(ox+8, oy+26, 6, 4);
 
   // 胴体
-  ctx.fillStyle = '#000044';
+  ctx.fillStyle = '#a8541c';
   ctx.fillRect(ox+1, oy+10, 14, 10);
-  // 傷のライン
-  ctx.fillStyle = '#2222aa';
+  // 帯と道着の線
+  ctx.fillStyle = '#f3c26b';
   ctx.fillRect(ox+2, oy+11, 12, 1);
   ctx.fillRect(ox+2, oy+13, 12, 1);
   ctx.fillRect(ox+2, oy+15, 12, 1);
@@ -363,7 +363,7 @@ function drawKenshiroSprite(ox, oy, state, at) {
   // 腕
   let armL = 0, armR = 0;
   if (state === 'attack' && at > 6) { armR = -4; }
-  ctx.fillStyle = '#000044';
+  ctx.fillStyle = '#a8541c';
   ctx.fillRect(ox-2, oy+10+armL, 4, 8);
   ctx.fillRect(ox+14, oy+10+armR, 4, 8);
   // こぶし
@@ -385,11 +385,11 @@ function drawKenshiroSprite(ox, oy, state, at) {
   ctx.fillStyle = '#000000';
   ctx.fillRect(ox+3, oy+2, 10, 4);
   ctx.fillRect(ox+2, oy+3, 2, 3);
-  // 顔の傷（北斗七星）
-  ctx.fillStyle = '#cc2222';
-  ctx.fillRect(ox+6, oy+6, 2, 1);
-  ctx.fillRect(ox+8, oy+5, 1, 1);
-  ctx.fillRect(ox+9, oy+7, 1, 1);
+  // はちまき
+  ctx.fillStyle = '#e8432e';
+  ctx.fillRect(ox+3, oy+4, 10, 2);
+  ctx.fillRect(ox-1, oy+4, 4, 1);
+  ctx.fillRect(ox-2, oy+6, 3, 1);
   // 目
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(ox+5, oy+6, 2, 2);
@@ -558,7 +558,7 @@ class Enemy {
       this.explodeTimer = 0;
       score += [100, 300, 1000][this.type];
       sfxExplode();
-      showFlash(this.type === 2 ? 'ボスを倒した！' : 'ひでぶ！', 60);
+      showFlash(this.type === 2 ? 'ボスを倒した！' : 'ぐわっ！', 60);
     } else {
       sfxHit();
     }
@@ -694,14 +694,14 @@ function drawTitle() {
   }
 
   // タイトル
-  drawPixelText('北斗の拳', W/2 - 48, 30, '#ff4400', 2);
-  drawPixelText('世紀末覇者伝説', W/2 - 62, 52, '#ffcc00', 1.5);
-  drawPixelText('HOKUTO NO KEN', W/2 - 52, 70, '#ffffff', 1);
+  drawPixelText('荒野の拳', W/2 - 48, 30, '#ff4400', 2);
+  drawPixelText('砂塵の覇者', W/2 - 62, 52, '#ffcc00', 1.5);
+  drawPixelText('KOUYA NO KEN', W/2 - 52, 70, '#ffffff', 1);
 
-  // ケンシロウ（大きめ）
+  // 主人公（大きめ）
   ctx.save();
   ctx.translate(W/2 - 8, 140);
-  drawKenshiroSprite(0, 0, frame % 120 < 60 ? 'idle' : 'walk', 0);
+  drawHeroSprite(0, 0, frame % 120 < 60 ? 'idle' : 'walk', 0);
   ctx.restore();
 
   if (frame % 40 < 30) drawPixelText('PUSH Z KEY TO START', W/2 - 72, H - 30, '#ffffff', 1);
@@ -722,8 +722,8 @@ function drawGameOver() {
 function drawClear() {
   ctx.fillStyle = 'rgba(0,0,30,0.8)';
   ctx.fillRect(0, 0, W, H);
-  drawPixelText('お前はもう', W/2 - 44, H/2 - 40, '#ffcc00', 2);
-  drawPixelText('死んでいる', W/2 - 44, H/2 - 20, '#ff4400', 2);
+  drawPixelText('勝負あり！', W/2 - 44, H/2 - 40, '#ffcc00', 2);
+  drawPixelText('荒野に朝がくる', W/2 - 44, H/2 - 20, '#ff4400', 2);
   drawPixelText('COMPLETE!', W/2 - 36, H/2 + 10, '#ffffff', 2);
   drawPixelText(`FINAL SCORE: ${score}`, W/2 - 60, H/2 + 35, '#ffcc00', 1.5);
   if (frame % 40 < 30) drawPixelText('PUSH Z TO REPLAY', W/2 - 60, H/2 + 55, '#ffffff', 1);
@@ -856,7 +856,7 @@ function update() {
       p.ougiTimer = 60;
       p.ougiGauge = 0;
       sfxOugi();
-      showFlash('北斗百裂拳！！', 90);
+      showFlash('荒野乱れ打ち！！', 90);
     }
   }
 
@@ -922,7 +922,7 @@ function draw() {
   drawBG();
   drawParticles();
   enemies.forEach(e => e.draw());
-  drawKenshiro(player);
+  drawHero(player);
 
   // 奥義ゲージ
   const gx = 4, gy = H - 14;
